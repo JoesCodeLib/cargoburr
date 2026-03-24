@@ -1,0 +1,33 @@
+# sitl_params.yaml
+# ─────────────────
+# Overrides applied on top of params.yaml when running SITL simulation.
+# These values are tuned for the Gazebo simulation (perfect sensors, no noise).
+# Real hardware params live in params.yaml.
+
+cone_following_node:
+  ros__parameters:
+    # Simulation LiDAR is raised on mast above chassis
+    lidar_height: 0.35
+
+    # Simulation has no cable constraint on sensor orientation, but we keep
+    # the same -90° offset so the same code path runs in both real and sim.
+    lidar_yaw_offset_deg: -90.0
+
+    # Slightly larger detection range for the simulator's perfect sensor
+    cone_detect_range: 20.0
+
+    # Simulation cones are perfect geometry; tighten height filter
+    cone_height_min: 0.10
+    cone_height_max: 0.60
+
+    # Faster speed for SITL — crank this up now that curvature speed works
+    max_speed: 3.0
+
+    # Longer no-cone timeout for simulation (sensor coverage is better)
+    no_cone_stop_sec: 3.0
+
+    # Curvature slow-down gain — tuned for sim dynamics
+    curvature_speed_k: 5.0
+
+    # More responsive steering in sim (less latency to compensate for)
+    steer_filter_alpha: 0.45

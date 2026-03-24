@@ -1,0 +1,68 @@
+cone_following_node:
+  ros__parameters:
+    # ── LiDAR mount ──────────────────────────────────────────────────────────
+    # Physical yaw offset of the LiDAR relative to vehicle forward direction.
+    # -90.0 = sensor faces RIGHT when vehicle faces forward (East when North).
+    lidar_yaw_offset_deg: -90.0
+
+    # Height of LiDAR sensor above ground (metres). Used for ground removal.
+    lidar_height: 0.5
+
+    # ── Cone detection ───────────────────────────────────────────────────────
+    # Maximum detection range in front of the vehicle (metres)
+    cone_detect_range: 15.0
+
+    # Euclidean cluster search radius (metres)
+    cluster_tolerance: 0.15
+
+    # Minimum/maximum cluster point count for a valid cone
+    cluster_min_pts: 5
+    cluster_max_pts: 300
+
+    # Bounding box size filter for a valid cone cluster
+    cone_width_min: 0.05   # metres
+    cone_width_max: 0.45
+    cone_height_min: 0.08
+    cone_height_max: 0.65
+
+    # ── Path planning ────────────────────────────────────────────────────────
+    # Base Pure Pursuit look-ahead distance (metres).
+    # Actual look-ahead = look_ahead_dist + look_ahead_speed_gain * speed
+    look_ahead_dist: 2.5
+
+    # Look-ahead increases by this many metres per m/s of speed
+    look_ahead_speed_gain: 0.6
+
+    # Expected lane half-width used for left/right cone classification (metres)
+    lane_half_width: 0.75
+
+    # Seconds with no cones detected before stop signal is issued
+    no_cone_stop_sec: 2.0
+
+    # When only one wall is visible, steer this far from it (metres)
+    single_wall_margin: 0.5
+
+    # Steering filter: 0.0 = fully smoothed (no change), 1.0 = no filtering.
+    # Lower values = smoother but more latency.
+    steer_filter_alpha: 0.35
+
+    # ── Vehicle geometry ─────────────────────────────────────────────────────
+    # Wheelbase of the T870 TANK (metres). Measure physically.
+    wheel_base: 0.35
+
+    # Maximum steering angle matching PX4 RA_MAX_STR_ANG parameter (degrees)
+    max_steer_deg: 25.0
+
+    # ── Speed control ────────────────────────────────────────────────────────
+    # Top speed (m/s). Competition max is 8 km/h ≈ 2.2 m/s.
+    max_speed: 2.0
+
+    # Minimum speed fraction (0–1) at the sharpest turns
+    min_speed_fraction: 0.15
+
+    # Curvature-speed coupling: speed = max_speed * max(min_frac, exp(-k * curvature))
+    # Higher k = more aggressive slow-down on turns
+    curvature_speed_k: 4.0
+
+    # Deceleration duration when stop signal received (seconds)
+    stop_ramp_sec: 2.0

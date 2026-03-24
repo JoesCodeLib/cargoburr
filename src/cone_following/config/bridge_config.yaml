@@ -1,0 +1,14 @@
+# bridge_config.yaml
+# ───────────────────
+# ros_gz_bridge configuration for SITL simulation.
+# Bridges Gazebo's internal GPU LiDAR topic to the standard ROS2 topic
+# that the cone_following_node subscribes to (/livox/lidar).
+#
+# Alternative to passing CLI args to parameter_bridge.
+# Use with:  ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:=<path>
+
+- ros_topic_name: "/livox/lidar"
+  gz_topic_name: "/livox/lidar/points"
+  ros_type_name: "sensor_msgs/msg/PointCloud2"
+  gz_type_name: "gz.msgs.PointCloudPacked"
+  direction: GZ_TO_ROS
